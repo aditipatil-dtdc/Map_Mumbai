@@ -1,0 +1,2969 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_a91e301f58101f1b233852c9ab1fb398 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-groupedlayercontrol/0.6.1/leaflet.groupedlayercontrol.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-groupedlayercontrol/0.6.1/leaflet.groupedlayercontrol.min.css"/>
+</head>
+<body>
+    
+    
+    <div style="position: fixed; bottom: 50px; left: 50px; width: 300px; 
+    border:2px solid rgba(0,0,0,0.1); z-index:9999; font-size:14px;
+    background-color: white; color: #34495e; padding: 20px;
+    border-radius: 12px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
+    <b style="font-size: 16px; color: #2c3e50; display: block; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 8px;">
+        Mumbai Current Outbound Network
+    </b>
+    <div style="font-weight: 700; margin-bottom: 12px; color: #7f8c8d;">Connections & Flow:</div>
+    <div style="margin-bottom: 10px; display: flex; align-items: center;">
+        <span style="display:inline-block; width:30px; height:2px; background-color:#3498db; margin-right:12px;"></span>
+        M10 Origin Route (Blue) ▶
+    </div>
+    <div style="margin-bottom: 15px; display: flex; align-items: center;">
+        <span style="display:inline-block; width:30px; height:2px; background-color:#9b59b6; margin-right:12px;"></span>
+        M33 Origin Route (Purple) ▶
+    </div>
+    <div style="margin-top: 15px; display: flex; align-items: center; border-top: 1px solid #eee; padding-top: 10px;">
+        <i class="fa fa-home" style="color: #3498db; font-size: 20px; margin-right:12px;"></i>
+        Facility Hub Marker
+    </div>
+    </div>
+    
+    
+            <div class="folium-map" id="map_a91e301f58101f1b233852c9ab1fb398" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_a91e301f58101f1b233852c9ab1fb398 = L.map(
+                "map_a91e301f58101f1b233852c9ab1fb398",
+                {
+                    center: [19.15, 73.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 7,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_0ffbe433d426546dd8caade7e07978be = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_0ffbe433d426546dd8caade7e07978be.addTo(map_a91e301f58101f1b233852c9ab1fb398);
+        
+    
+            var feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_b818a617af999d58ac4b00da3289543b = L.marker(
+                [19.102839, 72.882515],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var icon_d0142544d6937fa550141250a1ab4715 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_10af8771735d4ccf5fe20e2b8ae255e0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e78ac02dcc280909c960f5ea4a0fd29c = $(`<div id="html_e78ac02dcc280909c960f5ea4a0fd29c" style="width: 100.0%; height: 100.0%;">Hub: Mumbai Sakinaka Apex (M10)</div>`)[0];
+                popup_10af8771735d4ccf5fe20e2b8ae255e0.setContent(html_e78ac02dcc280909c960f5ea4a0fd29c);
+            
+        
+
+        marker_b818a617af999d58ac4b00da3289543b.bindPopup(popup_10af8771735d4ccf5fe20e2b8ae255e0)
+        ;
+
+        
+    
+    
+                marker_b818a617af999d58ac4b00da3289543b.setIcon(icon_d0142544d6937fa550141250a1ab4715);
+            
+    
+            var marker_892221d099e2f1fd41412282b53dfaaa = L.marker(
+                [19.102839, 72.882515],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var div_icon_fdd4beb7da06d0a5fe93d162c89913c3 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 11pt; font-weight: bold; color: #2c3e50; white-space: nowrap;\"\u003eMumbai\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                marker_892221d099e2f1fd41412282b53dfaaa.setIcon(div_icon_fdd4beb7da06d0a5fe93d162c89913c3);
+            
+    
+            var circle_marker_a4801fa6ca5317fb2b890ab763a99831 = L.circleMarker(
+                [19.102839, 72.882515],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            circle_marker_a4801fa6ca5317fb2b890ab763a99831.bindTooltip(
+                `<div>
+                     Mumbai
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_fba5f4b03ad2d653b64ccc177b38966d = L.marker(
+                [19.102839, 72.882515],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var div_icon_5ef91e913c7e18a06a858cabc7bd55ed = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eMumbai\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_fba5f4b03ad2d653b64ccc177b38966d.setIcon(div_icon_5ef91e913c7e18a06a858cabc7bd55ed);
+            
+    
+            var poly_line_693efce8c99c3c89b64ca2cf9c9d8b2f = L.polyline(
+                [[19.102839, 72.882515], [19.102839, 72.882515]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            poly_line_693efce8c99c3c89b64ca2cf9c9d8b2f.bindTooltip(
+                `<div>
+                     M10 to Mumbai
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_98d37b8e3576b0a9fab6fae9bc08b48f = L.circleMarker(
+                [18.628523, 73.873561],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            circle_marker_98d37b8e3576b0a9fab6fae9bc08b48f.bindTooltip(
+                `<div>
+                     Pune
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_8db4a772c1c6ff6009f7f47a3d75824a = L.marker(
+                [18.628523, 73.873561],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var div_icon_c034748376de0a7b9f2932628da32ecd = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003ePune\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_8db4a772c1c6ff6009f7f47a3d75824a.setIcon(div_icon_c034748376de0a7b9f2932628da32ecd);
+            
+    
+            var poly_line_ecd0d65b3e1f4564515b3d27c39ca645 = L.polyline(
+                [[19.102839, 72.882515], [18.628523, 73.873561]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            poly_line_ecd0d65b3e1f4564515b3d27c39ca645.bindTooltip(
+                `<div>
+                     M10 to Pune
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1e46a77d3689e4424629c1c04ca00a15 = L.circleMarker(
+                [23.106556, 72.683222],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            circle_marker_1e46a77d3689e4424629c1c04ca00a15.bindTooltip(
+                `<div>
+                     Ahmedabad
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_142c887d61f210425d55d53764eecbc7 = L.marker(
+                [23.106556, 72.683222],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var div_icon_5be92620f19ddcaefd09bf3a1d4f3f20 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eAhmedabad\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_142c887d61f210425d55d53764eecbc7.setIcon(div_icon_5be92620f19ddcaefd09bf3a1d4f3f20);
+            
+    
+            var poly_line_979b5220420a4747f68bd8aa7e927406 = L.polyline(
+                [[19.102839, 72.882515], [23.106556, 72.683222]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            poly_line_979b5220420a4747f68bd8aa7e927406.bindTooltip(
+                `<div>
+                     M10 to Ahmedabad
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_233c0334bddd3af296ba19b4aa0998e6 = L.circleMarker(
+                [21.175874, 72.955277],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            circle_marker_233c0334bddd3af296ba19b4aa0998e6.bindTooltip(
+                `<div>
+                     Surat
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_97ccf809e235885732400c01b59db57a = L.marker(
+                [21.175874, 72.955277],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var div_icon_4019b5b3266f02b850416b1a441c1a60 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eSurat\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_97ccf809e235885732400c01b59db57a.setIcon(div_icon_4019b5b3266f02b850416b1a441c1a60);
+            
+    
+            var poly_line_5123ff7c1ac0e8a3c9846b827f7a07dc = L.polyline(
+                [[19.102839, 72.882515], [21.175874, 72.955277]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            poly_line_5123ff7c1ac0e8a3c9846b827f7a07dc.bindTooltip(
+                `<div>
+                     M10 to Surat
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_65a7af0c3a7262333c8552a2af6d7481 = L.circleMarker(
+                [20.36025, 72.9179],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            circle_marker_65a7af0c3a7262333c8552a2af6d7481.bindTooltip(
+                `<div>
+                     Vapi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_617e2e3aa7bfd6de5deafe7b35f137da = L.marker(
+                [20.36025, 72.9179],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var div_icon_6edb3a9ddf9f72fc1efb8d93bed57559 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eVapi\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_617e2e3aa7bfd6de5deafe7b35f137da.setIcon(div_icon_6edb3a9ddf9f72fc1efb8d93bed57559);
+            
+    
+            var poly_line_4914e3800ca2c2360c9e7d7e5a5ada4a = L.polyline(
+                [[19.102839, 72.882515], [20.36025, 72.9179]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            poly_line_4914e3800ca2c2360c9e7d7e5a5ada4a.bindTooltip(
+                `<div>
+                     M10 to Vapi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_82758d32c2fd90ea2c6119d1cbee2097 = L.circleMarker(
+                [22.746654, 75.892436],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            circle_marker_82758d32c2fd90ea2c6119d1cbee2097.bindTooltip(
+                `<div>
+                     Indore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_ec8a9848ef3bbbe9da9f3b65c987ee30 = L.marker(
+                [22.746654, 75.892436],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var div_icon_9cd59f2d48ceb69795e237890b4ca14a = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eIndore\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_ec8a9848ef3bbbe9da9f3b65c987ee30.setIcon(div_icon_9cd59f2d48ceb69795e237890b4ca14a);
+            
+    
+            var poly_line_2b5caab12ecb79579547e58b638a1cf7 = L.polyline(
+                [[19.102839, 72.882515], [22.746654, 75.892436]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            poly_line_2b5caab12ecb79579547e58b638a1cf7.bindTooltip(
+                `<div>
+                     M10 to Indore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9996b0bcd5edd92affdfbcbb855e014a = L.circleMarker(
+                [21.0595127, 79.0560147],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            circle_marker_9996b0bcd5edd92affdfbcbb855e014a.bindTooltip(
+                `<div>
+                     Nagpur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_d5ed9566af2dd78071994095a141936d = L.marker(
+                [21.0595127, 79.0560147],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var div_icon_76ba0fb06994cd6493b82b7eb1d5deb3 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eNagpur\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_d5ed9566af2dd78071994095a141936d.setIcon(div_icon_76ba0fb06994cd6493b82b7eb1d5deb3);
+            
+    
+            var poly_line_3a9ddca7ec2b14542703d3a218beabf9 = L.polyline(
+                [[19.102839, 72.882515], [21.0595127, 79.0560147]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            poly_line_3a9ddca7ec2b14542703d3a218beabf9.bindTooltip(
+                `<div>
+                     M10 to Nagpur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0333b146572eda2d87df72ecdd745feb = L.circleMarker(
+                [21.258502, 81.557855],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            circle_marker_0333b146572eda2d87df72ecdd745feb.bindTooltip(
+                `<div>
+                     Raipur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_1d2fbbea5d912254813968e3b456ce93 = L.marker(
+                [21.258502, 81.557855],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var div_icon_7b8c5a9d6c22433f9d87a8bfbfac9a5e = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eRaipur\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_1d2fbbea5d912254813968e3b456ce93.setIcon(div_icon_7b8c5a9d6c22433f9d87a8bfbfac9a5e);
+            
+    
+            var poly_line_110927e6fed82279b88898f5d1388162 = L.polyline(
+                [[19.102839, 72.882515], [21.258502, 81.557855]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            poly_line_110927e6fed82279b88898f5d1388162.bindTooltip(
+                `<div>
+                     M10 to Raipur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0d85d45cfe37643ff3539a01c559d277 = L.circleMarker(
+                [22.62824545, 88.44588786],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            circle_marker_0d85d45cfe37643ff3539a01c559d277.bindTooltip(
+                `<div>
+                     Kolkata
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_42359165f580ea847ec033b4b2e7c5b3 = L.marker(
+                [22.62824545, 88.44588786],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var div_icon_be9159d594292a9c51bfdf6a1e61d707 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eKolkata\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_42359165f580ea847ec033b4b2e7c5b3.setIcon(div_icon_be9159d594292a9c51bfdf6a1e61d707);
+            
+    
+            var poly_line_77bb5b741d2ba0863b7bfaac0d799d96 = L.polyline(
+                [[19.102839, 72.882515], [22.62824545, 88.44588786]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            poly_line_77bb5b741d2ba0863b7bfaac0d799d96.bindTooltip(
+                `<div>
+                     M10 to Kolkata
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5afe53ecdbfe38ea74dfb69fe83247a1 = L.circleMarker(
+                [26.74426398, 88.3537118],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            circle_marker_5afe53ecdbfe38ea74dfb69fe83247a1.bindTooltip(
+                `<div>
+                     Siliguri
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_31958196bac474f5bf2a56a054c6a3b2 = L.marker(
+                [26.74426398, 88.3537118],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var div_icon_6206a64453d8399a57e35507fa3d27a9 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eSiliguri\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_31958196bac474f5bf2a56a054c6a3b2.setIcon(div_icon_6206a64453d8399a57e35507fa3d27a9);
+            
+    
+            var poly_line_191ee07c0883bd8b119c43d891405d6d = L.polyline(
+                [[19.102839, 72.882515], [26.74426398, 88.3537118]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            poly_line_191ee07c0883bd8b119c43d891405d6d.bindTooltip(
+                `<div>
+                     M10 to Siliguri
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_29bcccc318f700c60202c0473e429077 = L.circleMarker(
+                [25.5762215, 85.2358959],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            circle_marker_29bcccc318f700c60202c0473e429077.bindTooltip(
+                `<div>
+                     Patna
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_efba2a53349e7c3f655092a58ae6cb50 = L.marker(
+                [25.5762215, 85.2358959],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var div_icon_17dbf193cb56037771f3824a52ba994a = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003ePatna\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_efba2a53349e7c3f655092a58ae6cb50.setIcon(div_icon_17dbf193cb56037771f3824a52ba994a);
+            
+    
+            var poly_line_ab1c302f9ce6da54e5f2c7a40fc6319f = L.polyline(
+                [[19.102839, 72.882515], [25.5762215, 85.2358959]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            poly_line_ab1c302f9ce6da54e5f2c7a40fc6319f.bindTooltip(
+                `<div>
+                     M10 to Patna
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c5f48f546002a33b2b1c3b1b4fad5bcb = L.circleMarker(
+                [23.35235, 85.377875],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            circle_marker_c5f48f546002a33b2b1c3b1b4fad5bcb.bindTooltip(
+                `<div>
+                     Ranchi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_25ec8c245f22cfc5407767bef4daf489 = L.marker(
+                [23.35235, 85.377875],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var div_icon_c746e5e74725a53f868dc2e88bb10246 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eRanchi\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_25ec8c245f22cfc5407767bef4daf489.setIcon(div_icon_c746e5e74725a53f868dc2e88bb10246);
+            
+    
+            var poly_line_46089c7c10d9164e25dac978e010a74b = L.polyline(
+                [[19.102839, 72.882515], [23.35235, 85.377875]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            poly_line_46089c7c10d9164e25dac978e010a74b.bindTooltip(
+                `<div>
+                     M10 to Ranchi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1433d2afabbf498aa9951ada607adde2 = L.circleMarker(
+                [20.4072674, 85.8775314],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            circle_marker_1433d2afabbf498aa9951ada607adde2.bindTooltip(
+                `<div>
+                     Bhubneshwar
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_c839b79dafec615003513efae2cb5a4c = L.marker(
+                [20.4072674, 85.8775314],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var div_icon_f5c3764ae37e05c149b6fabbf1f8fea7 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eBhubneshwar\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_c839b79dafec615003513efae2cb5a4c.setIcon(div_icon_f5c3764ae37e05c149b6fabbf1f8fea7);
+            
+    
+            var poly_line_2147be31d912a4ea5c270b3464669fc6 = L.polyline(
+                [[19.102839, 72.882515], [20.4072674, 85.8775314]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            poly_line_2147be31d912a4ea5c270b3464669fc6.bindTooltip(
+                `<div>
+                     M10 to Bhubneshwar
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2b0fd5f5ccdb86706c53b5ca57cbef1b = L.circleMarker(
+                [26.13382, 91.62004],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            circle_marker_2b0fd5f5ccdb86706c53b5ca57cbef1b.bindTooltip(
+                `<div>
+                     Guwahati
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_55b5aa3da457ad7163b9628c0c421fa4 = L.marker(
+                [26.13382, 91.62004],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var div_icon_551d8b99766ba0de114fe0be03cc04c9 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eGuwahati\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_55b5aa3da457ad7163b9628c0c421fa4.setIcon(div_icon_551d8b99766ba0de114fe0be03cc04c9);
+            
+    
+            var poly_line_028e597abcef31817d7647ccd069a580 = L.polyline(
+                [[19.102839, 72.882515], [26.13382, 91.62004]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            poly_line_028e597abcef31817d7647ccd069a580.bindTooltip(
+                `<div>
+                     M10 to Guwahati
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ce95bdd67e1a381a784453cdaf01c80a = L.circleMarker(
+                [28.53231663, 77.09848338],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            circle_marker_ce95bdd67e1a381a784453cdaf01c80a.bindTooltip(
+                `<div>
+                     Delhi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_bf1b37716359762b4981db24255dd36b = L.marker(
+                [28.53231663, 77.09848338],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var div_icon_dc9bdd7a01be751adcc5f2e12b4e73d7 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eDelhi\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_bf1b37716359762b4981db24255dd36b.setIcon(div_icon_dc9bdd7a01be751adcc5f2e12b4e73d7);
+            
+    
+            var poly_line_7beaf952b7027d368cfe8518d4924bb7 = L.polyline(
+                [[19.102839, 72.882515], [28.53231663, 77.09848338]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            poly_line_7beaf952b7027d368cfe8518d4924bb7.bindTooltip(
+                `<div>
+                     M10 to Delhi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4df5a41ba1c99f0269cf4206d610b719 = L.circleMarker(
+                [28.494483, 77.05858],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            circle_marker_4df5a41ba1c99f0269cf4206d610b719.bindTooltip(
+                `<div>
+                     Gurgaon
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_b69deded570d8c531555e7d65cd9dedb = L.marker(
+                [28.494483, 77.05858],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var div_icon_83b10f8d9746a0c08cb6a493ccc557eb = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eGurgaon\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_b69deded570d8c531555e7d65cd9dedb.setIcon(div_icon_83b10f8d9746a0c08cb6a493ccc557eb);
+            
+    
+            var poly_line_2abd81e25cb11cafa38b11a92cf77dae = L.polyline(
+                [[19.102839, 72.882515], [28.494483, 77.05858]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            poly_line_2abd81e25cb11cafa38b11a92cf77dae.bindTooltip(
+                `<div>
+                     M10 to Gurgaon
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_16500df8284ee3928b9b8d69011bb979 = L.circleMarker(
+                [30.403561, 76.787836],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            circle_marker_16500df8284ee3928b9b8d69011bb979.bindTooltip(
+                `<div>
+                     Ambala
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_c6012e701a74a4b9137b477a271375c8 = L.marker(
+                [30.403561, 76.787836],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var div_icon_eb457fae550151427b0d05cb0502cf47 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eAmbala\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_c6012e701a74a4b9137b477a271375c8.setIcon(div_icon_eb457fae550151427b0d05cb0502cf47);
+            
+    
+            var poly_line_55f80dd83ff3579be956279f82f23ded = L.polyline(
+                [[19.102839, 72.882515], [30.403561, 76.787836]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            poly_line_55f80dd83ff3579be956279f82f23ded.bindTooltip(
+                `<div>
+                     M10 to Ambala
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2554405fd9061304343dbc4a4d1d8595 = L.circleMarker(
+                [30.71151, 76.808558],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            circle_marker_2554405fd9061304343dbc4a4d1d8595.bindTooltip(
+                `<div>
+                     Chandigarh
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_fdae8410b8bc4ad803805fc741822761 = L.marker(
+                [30.71151, 76.808558],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var div_icon_828b3691d1faf359c138c6072b52a11f = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eChandigarh\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_fdae8410b8bc4ad803805fc741822761.setIcon(div_icon_828b3691d1faf359c138c6072b52a11f);
+            
+    
+            var poly_line_5c54076be12aa1fede578ee8a6357eb5 = L.polyline(
+                [[19.102839, 72.882515], [30.71151, 76.808558]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            poly_line_5c54076be12aa1fede578ee8a6357eb5.bindTooltip(
+                `<div>
+                     M10 to Chandigarh
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d8623ce28affa5bb3cf0ca3e014778ed = L.circleMarker(
+                [28.68924002, 77.43653512],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            circle_marker_d8623ce28affa5bb3cf0ca3e014778ed.bindTooltip(
+                `<div>
+                     Ghaziabad
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_0ab3cd82b74de8409844527ac2dcfd5e = L.marker(
+                [28.68924002, 77.43653512],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var div_icon_83c599b0f4449f05e9c760841bb72e8a = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eGhaziabad\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_0ab3cd82b74de8409844527ac2dcfd5e.setIcon(div_icon_83c599b0f4449f05e9c760841bb72e8a);
+            
+    
+            var poly_line_477016b8aae6ade337f49668dae12fcf = L.polyline(
+                [[19.102839, 72.882515], [28.68924002, 77.43653512]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            poly_line_477016b8aae6ade337f49668dae12fcf.bindTooltip(
+                `<div>
+                     M10 to Ghaziabad
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f74477cd178a26c1ceec1f905cd3c916 = L.circleMarker(
+                [26.722948, 80.902664],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            circle_marker_f74477cd178a26c1ceec1f905cd3c916.bindTooltip(
+                `<div>
+                     Lucknow
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_9fec21761d1972f958ce95e1a65500f7 = L.marker(
+                [26.722948, 80.902664],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var div_icon_cf2b6e6c3d72433628f6735f6dfd5ac5 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eLucknow\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_9fec21761d1972f958ce95e1a65500f7.setIcon(div_icon_cf2b6e6c3d72433628f6735f6dfd5ac5);
+            
+    
+            var poly_line_f54695816bff3f2b298b18eac50faa8c = L.polyline(
+                [[19.102839, 72.882515], [26.722948, 80.902664]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            poly_line_f54695816bff3f2b298b18eac50faa8c.bindTooltip(
+                `<div>
+                     M10 to Lucknow
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a0e48f9ceac1a0ce397420893a1dfe24 = L.circleMarker(
+                [26.88274, 75.740257],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            circle_marker_a0e48f9ceac1a0ce397420893a1dfe24.bindTooltip(
+                `<div>
+                     Jaipur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_7e3ed91213343e6fb85242044cb73a75 = L.marker(
+                [26.88274, 75.740257],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var div_icon_642cfecbc548cea7332b1ccf251b0066 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eJaipur\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_7e3ed91213343e6fb85242044cb73a75.setIcon(div_icon_642cfecbc548cea7332b1ccf251b0066);
+            
+    
+            var poly_line_4c1f1960467947be51804df649b4e1cf = L.polyline(
+                [[19.102839, 72.882515], [26.88274, 75.740257]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            poly_line_4c1f1960467947be51804df649b4e1cf.bindTooltip(
+                `<div>
+                     M10 to Jaipur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_aa6e234506a05067af80b954cc42030f = L.circleMarker(
+                [13.1066, 77.6187],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            circle_marker_aa6e234506a05067af80b954cc42030f.bindTooltip(
+                `<div>
+                     Bangalore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_e5dcf179672582a138be9daf6afb3490 = L.marker(
+                [13.1066, 77.6187],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var div_icon_a1b78259a78adb2091dd9c3a236b799f = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eBangalore\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_e5dcf179672582a138be9daf6afb3490.setIcon(div_icon_a1b78259a78adb2091dd9c3a236b799f);
+            
+    
+            var poly_line_e0f9aaf29e3135e2516d27bc9a188355 = L.polyline(
+                [[19.102839, 72.882515], [13.1066, 77.6187]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            poly_line_e0f9aaf29e3135e2516d27bc9a188355.bindTooltip(
+                `<div>
+                     M10 to Bangalore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d989558b0b99c4e9bdcaf9930304a4d4 = L.circleMarker(
+                [13.0633359, 80.139097],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            circle_marker_d989558b0b99c4e9bdcaf9930304a4d4.bindTooltip(
+                `<div>
+                     Chennai
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_cf65470a9935fef2586ca1d86cbc1011 = L.marker(
+                [13.0633359, 80.139097],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var div_icon_10fafa2f1203580f5625a53bc575b89b = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eChennai\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_cf65470a9935fef2586ca1d86cbc1011.setIcon(div_icon_10fafa2f1203580f5625a53bc575b89b);
+            
+    
+            var poly_line_0ac2a3f0de66a6a36e24bd322143595a = L.polyline(
+                [[19.102839, 72.882515], [13.0633359, 80.139097]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            poly_line_0ac2a3f0de66a6a36e24bd322143595a.bindTooltip(
+                `<div>
+                     M10 to Chennai
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c7ea2512978682ffa1712c72fe4944a8 = L.circleMarker(
+                [11.074398, 77.112634],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            circle_marker_c7ea2512978682ffa1712c72fe4944a8.bindTooltip(
+                `<div>
+                     Coimbatore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_7e6a6191709d4d01f5bbb2a3fc3e6fc8 = L.marker(
+                [11.074398, 77.112634],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var div_icon_784eb123a4cf1648dd7db36248e5e46d = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eCoimbatore\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_7e6a6191709d4d01f5bbb2a3fc3e6fc8.setIcon(div_icon_784eb123a4cf1648dd7db36248e5e46d);
+            
+    
+            var poly_line_bfbee5dfda7cc09b85d7ffb0cb0c1068 = L.polyline(
+                [[19.102839, 72.882515], [11.074398, 77.112634]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            poly_line_bfbee5dfda7cc09b85d7ffb0cb0c1068.bindTooltip(
+                `<div>
+                     M10 to Coimbatore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ad78e5a10126b8cc386cab8ef0817063 = L.circleMarker(
+                [10.06337, 76.28998],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            circle_marker_ad78e5a10126b8cc386cab8ef0817063.bindTooltip(
+                `<div>
+                     Cochin
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_56fc8a8341619f5e3d5f9f992d5a464e = L.marker(
+                [10.06337, 76.28998],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var div_icon_90d6bb013758f250d6a88e904f87efcc = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eCochin\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_56fc8a8341619f5e3d5f9f992d5a464e.setIcon(div_icon_90d6bb013758f250d6a88e904f87efcc);
+            
+    
+            var poly_line_99bfc38da01f1f47816565b12f02e690 = L.polyline(
+                [[19.102839, 72.882515], [10.06337, 76.28998]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            poly_line_99bfc38da01f1f47816565b12f02e690.bindTooltip(
+                `<div>
+                     M10 to Cochin
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c08bcb590d9f1f71a7dac40676142094 = L.circleMarker(
+                [17.25955818, 78.37652436],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            circle_marker_c08bcb590d9f1f71a7dac40676142094.bindTooltip(
+                `<div>
+                     Hyderabad
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_93b9428274be9c51e67330c012b2c18f = L.marker(
+                [17.25955818, 78.37652436],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var div_icon_752c314f04aa26268fea2fe8cb50ec68 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eHyderabad\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_93b9428274be9c51e67330c012b2c18f.setIcon(div_icon_752c314f04aa26268fea2fe8cb50ec68);
+            
+    
+            var poly_line_86d0e2ee70d60b53f6c7500f3827db6b = L.polyline(
+                [[19.102839, 72.882515], [17.25955818, 78.37652436]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            poly_line_86d0e2ee70d60b53f6c7500f3827db6b.bindTooltip(
+                `<div>
+                     M10 to Hyderabad
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2b2c218e230240e143b1a4b6b90d51fe = L.circleMarker(
+                [16.5479875, 80.6892874],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            circle_marker_2b2c218e230240e143b1a4b6b90d51fe.bindTooltip(
+                `<div>
+                     Vijayawada
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_317d52cb73014547e844678f1921f9fd = L.marker(
+                [16.5479875, 80.6892874],
+                {
+}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            var div_icon_3aa17d8c23493028c6897ade64917609 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eVijayawada\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_317d52cb73014547e844678f1921f9fd.setIcon(div_icon_3aa17d8c23493028c6897ade64917609);
+            
+    
+            var poly_line_2ad8988efe5294506a3de5157c3a092e = L.polyline(
+                [[19.102839, 72.882515], [16.5479875, 80.6892874]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1);
+        
+    
+            poly_line_2ad8988efe5294506a3de5157c3a092e.bindTooltip(
+                `<div>
+                     M10 to Vijayawada
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_6bbdda1338087694fc0fe7c13c4bc0ba = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_71f2291d4f5e3201a9dd65d45360cc39 = L.marker(
+                [19.30625904, 73.10881733],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var icon_410d13a526e57588509c07daf99d4269 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_03ce6029d28b6eff9bbdac73fd38afdf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4338cc9e08cf10d8334595b6e2d94695 = $(`<div id="html_4338cc9e08cf10d8334595b6e2d94695" style="width: 100.0%; height: 100.0%;">Hub: Mumbai Bhiwandi Apex (M33)</div>`)[0];
+                popup_03ce6029d28b6eff9bbdac73fd38afdf.setContent(html_4338cc9e08cf10d8334595b6e2d94695);
+            
+        
+
+        marker_71f2291d4f5e3201a9dd65d45360cc39.bindPopup(popup_03ce6029d28b6eff9bbdac73fd38afdf)
+        ;
+
+        
+    
+    
+                marker_71f2291d4f5e3201a9dd65d45360cc39.setIcon(icon_410d13a526e57588509c07daf99d4269);
+            
+    
+            var marker_c741d1611531f96323083decd1a11b44 = L.marker(
+                [19.30625904, 73.10881733],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var div_icon_8b76e22cd01c6b8cc9016ce58af54126 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 11pt; font-weight: bold; color: #2c3e50; white-space: nowrap;\"\u003eMumbai\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                marker_c741d1611531f96323083decd1a11b44.setIcon(div_icon_8b76e22cd01c6b8cc9016ce58af54126);
+            
+    
+            var circle_marker_84c3c41a26b500c7480e5f5635b97166 = L.circleMarker(
+                [19.102839, 72.882515],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            circle_marker_84c3c41a26b500c7480e5f5635b97166.bindTooltip(
+                `<div>
+                     Mumbai
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_a867ac4a39b6811747b64ed583ee4fde = L.marker(
+                [19.102839, 72.882515],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var div_icon_78bf3ae94c530f1e38f76b23bf40de88 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eMumbai\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_a867ac4a39b6811747b64ed583ee4fde.setIcon(div_icon_78bf3ae94c530f1e38f76b23bf40de88);
+            
+    
+            var poly_line_1f6d3e2833a26c93ddda9661edd79cf9 = L.polyline(
+                [[19.30625904, 73.10881733], [19.102839, 72.882515]],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9b59b6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            poly_line_1f6d3e2833a26c93ddda9661edd79cf9.bindTooltip(
+                `<div>
+                     M33 to Mumbai
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e76111e691d717d957b23c450367e763 = L.circleMarker(
+                [18.628523, 73.873561],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            circle_marker_e76111e691d717d957b23c450367e763.bindTooltip(
+                `<div>
+                     Pune
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_f640f2ca08b6c28761be33bab2442b30 = L.marker(
+                [18.628523, 73.873561],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var div_icon_f0a1c2ff992c8a0ec801214c511ea879 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003ePune\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_f640f2ca08b6c28761be33bab2442b30.setIcon(div_icon_f0a1c2ff992c8a0ec801214c511ea879);
+            
+    
+            var poly_line_f0cf4c6146c10d2ded17fd2caeacfa0e = L.polyline(
+                [[19.30625904, 73.10881733], [18.628523, 73.873561]],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9b59b6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            poly_line_f0cf4c6146c10d2ded17fd2caeacfa0e.bindTooltip(
+                `<div>
+                     M33 to Pune
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_be82389102c9eb51031b2828a353603e = L.circleMarker(
+                [23.106556, 72.683222],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            circle_marker_be82389102c9eb51031b2828a353603e.bindTooltip(
+                `<div>
+                     Ahmedabad
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_edac38d26ea6b15bc07c2f8506231c87 = L.marker(
+                [23.106556, 72.683222],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var div_icon_d5fdf923a5e3a2001bd202e3aba043d9 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eAhmedabad\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_edac38d26ea6b15bc07c2f8506231c87.setIcon(div_icon_d5fdf923a5e3a2001bd202e3aba043d9);
+            
+    
+            var poly_line_5fdb42d01034d18747877af4de5ed8e0 = L.polyline(
+                [[19.30625904, 73.10881733], [23.106556, 72.683222]],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9b59b6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            poly_line_5fdb42d01034d18747877af4de5ed8e0.bindTooltip(
+                `<div>
+                     M33 to Ahmedabad
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eb69e1bde622d948405bd8fa9c04c7be = L.circleMarker(
+                [21.175874, 72.955277],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            circle_marker_eb69e1bde622d948405bd8fa9c04c7be.bindTooltip(
+                `<div>
+                     Surat
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_62991daae091f7f943b0d9ff4457bca9 = L.marker(
+                [21.175874, 72.955277],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var div_icon_6d5d8122ae973d2768099f0b2c350aa1 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eSurat\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_62991daae091f7f943b0d9ff4457bca9.setIcon(div_icon_6d5d8122ae973d2768099f0b2c350aa1);
+            
+    
+            var poly_line_8346d48d11cedf9822c7480dfb22e5b8 = L.polyline(
+                [[19.30625904, 73.10881733], [21.175874, 72.955277]],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9b59b6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            poly_line_8346d48d11cedf9822c7480dfb22e5b8.bindTooltip(
+                `<div>
+                     M33 to Surat
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8ea114b8c22c888d5e63a6c607656973 = L.circleMarker(
+                [20.36025, 72.9179],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            circle_marker_8ea114b8c22c888d5e63a6c607656973.bindTooltip(
+                `<div>
+                     Vapi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_43752ea8197e87fa927fea15c6dbf486 = L.marker(
+                [20.36025, 72.9179],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var div_icon_21e5bf87b1506f882e961b49c51f7b68 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eVapi\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_43752ea8197e87fa927fea15c6dbf486.setIcon(div_icon_21e5bf87b1506f882e961b49c51f7b68);
+            
+    
+            var poly_line_9ad0a64538d5d0fdf0decc297ae39155 = L.polyline(
+                [[19.30625904, 73.10881733], [20.36025, 72.9179]],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9b59b6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            poly_line_9ad0a64538d5d0fdf0decc297ae39155.bindTooltip(
+                `<div>
+                     M33 to Vapi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_afb0acd7db501586cf49141756a37d15 = L.circleMarker(
+                [22.746654, 75.892436],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            circle_marker_afb0acd7db501586cf49141756a37d15.bindTooltip(
+                `<div>
+                     Indore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_e524d2aecaf8f2af6f888b9376bb6d13 = L.marker(
+                [22.746654, 75.892436],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var div_icon_57ebe4b508af30f4adaabdb1f3429b4f = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eIndore\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_e524d2aecaf8f2af6f888b9376bb6d13.setIcon(div_icon_57ebe4b508af30f4adaabdb1f3429b4f);
+            
+    
+            var poly_line_63ff54832c6837ff3c99adfa18bbf416 = L.polyline(
+                [[19.30625904, 73.10881733], [22.746654, 75.892436]],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9b59b6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            poly_line_63ff54832c6837ff3c99adfa18bbf416.bindTooltip(
+                `<div>
+                     M33 to Indore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_86bce2c7b71f1c26425fca2ebaf42c36 = L.circleMarker(
+                [21.0595127, 79.0560147],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            circle_marker_86bce2c7b71f1c26425fca2ebaf42c36.bindTooltip(
+                `<div>
+                     Nagpur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_181c431ba699a4c24479eefbf7904f28 = L.marker(
+                [21.0595127, 79.0560147],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var div_icon_10c44ee871d3267d88e27ba2e295cd8a = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eNagpur\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_181c431ba699a4c24479eefbf7904f28.setIcon(div_icon_10c44ee871d3267d88e27ba2e295cd8a);
+            
+    
+            var poly_line_a1333e6b0bacd369599323b080c14820 = L.polyline(
+                [[19.30625904, 73.10881733], [21.0595127, 79.0560147]],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9b59b6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            poly_line_a1333e6b0bacd369599323b080c14820.bindTooltip(
+                `<div>
+                     M33 to Nagpur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dfeb9376c843180279fb0e16e7c2f597 = L.circleMarker(
+                [21.258502, 81.557855],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            circle_marker_dfeb9376c843180279fb0e16e7c2f597.bindTooltip(
+                `<div>
+                     Raipur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_b644d8a48436134170967ba2f4b26b1c = L.marker(
+                [21.258502, 81.557855],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var div_icon_ad1597106019ef3ef4c3f2c962369743 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eRaipur\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_b644d8a48436134170967ba2f4b26b1c.setIcon(div_icon_ad1597106019ef3ef4c3f2c962369743);
+            
+    
+            var poly_line_48d049a9dd1b3be69b9e1e98aa6505f7 = L.polyline(
+                [[19.30625904, 73.10881733], [21.258502, 81.557855]],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9b59b6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            poly_line_48d049a9dd1b3be69b9e1e98aa6505f7.bindTooltip(
+                `<div>
+                     M33 to Raipur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4bb1d9e8f09568768164d543e42ec50c = L.circleMarker(
+                [22.62824545, 88.44588786],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            circle_marker_4bb1d9e8f09568768164d543e42ec50c.bindTooltip(
+                `<div>
+                     Kolkata
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_de401884be32b536aa39102d1d40f3ed = L.marker(
+                [22.62824545, 88.44588786],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var div_icon_fba04dce94272ccc6e9b689b5026f536 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eKolkata\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_de401884be32b536aa39102d1d40f3ed.setIcon(div_icon_fba04dce94272ccc6e9b689b5026f536);
+            
+    
+            var poly_line_1662829de88fa8ed81ae3d99a28d6f1e = L.polyline(
+                [[19.30625904, 73.10881733], [22.62824545, 88.44588786]],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9b59b6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            poly_line_1662829de88fa8ed81ae3d99a28d6f1e.bindTooltip(
+                `<div>
+                     M33 to Kolkata
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3f3d4fb47d8dd2fdf9096879eadabe53 = L.circleMarker(
+                [26.74426398, 88.3537118],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            circle_marker_3f3d4fb47d8dd2fdf9096879eadabe53.bindTooltip(
+                `<div>
+                     Siliguri
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_aa56b9bf398b656fb8643d457f450880 = L.marker(
+                [26.74426398, 88.3537118],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var div_icon_d814ca77c67f481bc0ac1f94f75bcf99 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eSiliguri\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_aa56b9bf398b656fb8643d457f450880.setIcon(div_icon_d814ca77c67f481bc0ac1f94f75bcf99);
+            
+    
+            var poly_line_d636a36a2696efadd45bf1ae5a19bf04 = L.polyline(
+                [[19.30625904, 73.10881733], [26.74426398, 88.3537118]],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9b59b6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            poly_line_d636a36a2696efadd45bf1ae5a19bf04.bindTooltip(
+                `<div>
+                     M33 to Siliguri
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_080338364fc4e4c0a9754214a90f4921 = L.circleMarker(
+                [25.5762215, 85.2358959],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            circle_marker_080338364fc4e4c0a9754214a90f4921.bindTooltip(
+                `<div>
+                     Patna
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_2d56d9c98b91172f214a40ead0bba3e9 = L.marker(
+                [25.5762215, 85.2358959],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var div_icon_856497540e4f150df2bd04a3efa7c6d4 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003ePatna\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_2d56d9c98b91172f214a40ead0bba3e9.setIcon(div_icon_856497540e4f150df2bd04a3efa7c6d4);
+            
+    
+            var poly_line_a39b1e64cb4f2961a8d66b67cd14fc37 = L.polyline(
+                [[19.30625904, 73.10881733], [25.5762215, 85.2358959]],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9b59b6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            poly_line_a39b1e64cb4f2961a8d66b67cd14fc37.bindTooltip(
+                `<div>
+                     M33 to Patna
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b57514c7a826b767d7cd5c125a4c0a75 = L.circleMarker(
+                [23.35235, 85.377875],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            circle_marker_b57514c7a826b767d7cd5c125a4c0a75.bindTooltip(
+                `<div>
+                     Ranchi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_8a9b0ee721ad3dbb502e1308a3540afe = L.marker(
+                [23.35235, 85.377875],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var div_icon_f27b12a875f8bad6b3395522a6e8055f = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eRanchi\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_8a9b0ee721ad3dbb502e1308a3540afe.setIcon(div_icon_f27b12a875f8bad6b3395522a6e8055f);
+            
+    
+            var poly_line_6a65ca0a12b8f4510e4e0d557ee5fb75 = L.polyline(
+                [[19.30625904, 73.10881733], [23.35235, 85.377875]],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9b59b6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            poly_line_6a65ca0a12b8f4510e4e0d557ee5fb75.bindTooltip(
+                `<div>
+                     M33 to Ranchi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c78a86d1cdb4a2e6d8dc692c8b392af9 = L.circleMarker(
+                [20.4072674, 85.8775314],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            circle_marker_c78a86d1cdb4a2e6d8dc692c8b392af9.bindTooltip(
+                `<div>
+                     Bhubneshwar
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_fac96f84ccb9a89ae4587c4e9cd6a6ca = L.marker(
+                [20.4072674, 85.8775314],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var div_icon_5634e36db4e9bdfab2f554f79139192d = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eBhubneshwar\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_fac96f84ccb9a89ae4587c4e9cd6a6ca.setIcon(div_icon_5634e36db4e9bdfab2f554f79139192d);
+            
+    
+            var poly_line_921ed7deacc2039c394f3a584ef5ea29 = L.polyline(
+                [[19.30625904, 73.10881733], [20.4072674, 85.8775314]],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9b59b6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            poly_line_921ed7deacc2039c394f3a584ef5ea29.bindTooltip(
+                `<div>
+                     M33 to Bhubneshwar
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ee9a0684951c82ca71647e111c5cb6ae = L.circleMarker(
+                [26.13382, 91.62004],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            circle_marker_ee9a0684951c82ca71647e111c5cb6ae.bindTooltip(
+                `<div>
+                     Guwahati
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_9a5a1a45e74c4446ae5aac5f5bf8de4a = L.marker(
+                [26.13382, 91.62004],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var div_icon_ac9ff672796d006239cb4c049c175154 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eGuwahati\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_9a5a1a45e74c4446ae5aac5f5bf8de4a.setIcon(div_icon_ac9ff672796d006239cb4c049c175154);
+            
+    
+            var poly_line_1cb1d6e894f3d474b75a4d6c593d1dd0 = L.polyline(
+                [[19.30625904, 73.10881733], [26.13382, 91.62004]],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9b59b6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            poly_line_1cb1d6e894f3d474b75a4d6c593d1dd0.bindTooltip(
+                `<div>
+                     M33 to Guwahati
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_88416b8f52cd0bb7f39bbca03a8cab16 = L.circleMarker(
+                [28.53231663, 77.09848338],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            circle_marker_88416b8f52cd0bb7f39bbca03a8cab16.bindTooltip(
+                `<div>
+                     Delhi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_6542e58f20a6561d410eaa7cb0d739dd = L.marker(
+                [28.53231663, 77.09848338],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var div_icon_208bdff46303a9e3b29085f2257e3379 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eDelhi\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_6542e58f20a6561d410eaa7cb0d739dd.setIcon(div_icon_208bdff46303a9e3b29085f2257e3379);
+            
+    
+            var poly_line_ebe8361006d42a59096c25b9d64dc8ef = L.polyline(
+                [[19.30625904, 73.10881733], [28.53231663, 77.09848338]],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9b59b6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            poly_line_ebe8361006d42a59096c25b9d64dc8ef.bindTooltip(
+                `<div>
+                     M33 to Delhi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f1f176be2c8c8e5f33fbe4edb571a737 = L.circleMarker(
+                [28.494483, 77.05858],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            circle_marker_f1f176be2c8c8e5f33fbe4edb571a737.bindTooltip(
+                `<div>
+                     Gurgaon
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_bacfed70ed6925656b156e3c685e2330 = L.marker(
+                [28.494483, 77.05858],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var div_icon_cf0351f7b651222ea903ccb3f37e61dc = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eGurgaon\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_bacfed70ed6925656b156e3c685e2330.setIcon(div_icon_cf0351f7b651222ea903ccb3f37e61dc);
+            
+    
+            var poly_line_d372a4948a693a6a8d2fcad5913f0afa = L.polyline(
+                [[19.30625904, 73.10881733], [28.494483, 77.05858]],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9b59b6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            poly_line_d372a4948a693a6a8d2fcad5913f0afa.bindTooltip(
+                `<div>
+                     M33 to Gurgaon
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_07007daf62445b6554f8834536f0da1f = L.circleMarker(
+                [30.403561, 76.787836],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            circle_marker_07007daf62445b6554f8834536f0da1f.bindTooltip(
+                `<div>
+                     Ambala
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_6f9390bc1bf81f3619cca4e402ea0c90 = L.marker(
+                [30.403561, 76.787836],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var div_icon_337160e41e474bf726c30a9c7ebb6f68 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eAmbala\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_6f9390bc1bf81f3619cca4e402ea0c90.setIcon(div_icon_337160e41e474bf726c30a9c7ebb6f68);
+            
+    
+            var poly_line_780171d6ae3aac5253d4af41a9a2775d = L.polyline(
+                [[19.30625904, 73.10881733], [30.403561, 76.787836]],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9b59b6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            poly_line_780171d6ae3aac5253d4af41a9a2775d.bindTooltip(
+                `<div>
+                     M33 to Ambala
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_22c7fb20b21f91ca1a487b19e784c1fb = L.circleMarker(
+                [30.71151, 76.808558],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            circle_marker_22c7fb20b21f91ca1a487b19e784c1fb.bindTooltip(
+                `<div>
+                     Chandigarh
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_22fbc9deb4f89c52664eaeb5db490521 = L.marker(
+                [30.71151, 76.808558],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var div_icon_f7d998f4a269304242397e7c9e0e032c = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eChandigarh\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_22fbc9deb4f89c52664eaeb5db490521.setIcon(div_icon_f7d998f4a269304242397e7c9e0e032c);
+            
+    
+            var poly_line_12e0fceea878aa0866db303f5bad67e1 = L.polyline(
+                [[19.30625904, 73.10881733], [30.71151, 76.808558]],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9b59b6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            poly_line_12e0fceea878aa0866db303f5bad67e1.bindTooltip(
+                `<div>
+                     M33 to Chandigarh
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b46b5a6cd9c635900ebb769983995529 = L.circleMarker(
+                [28.68924002, 77.43653512],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            circle_marker_b46b5a6cd9c635900ebb769983995529.bindTooltip(
+                `<div>
+                     Ghaziabad
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_9f75129fd6dfc5d0f818756f807c9872 = L.marker(
+                [28.68924002, 77.43653512],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var div_icon_3ca269ba94ef7a95fb48c53dccfec7d8 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eGhaziabad\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_9f75129fd6dfc5d0f818756f807c9872.setIcon(div_icon_3ca269ba94ef7a95fb48c53dccfec7d8);
+            
+    
+            var poly_line_87c43ed4cfbdd44c3fcbcacae555af0e = L.polyline(
+                [[19.30625904, 73.10881733], [28.68924002, 77.43653512]],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9b59b6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            poly_line_87c43ed4cfbdd44c3fcbcacae555af0e.bindTooltip(
+                `<div>
+                     M33 to Ghaziabad
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_569cd73a82b9e53b48bee0d0b7b5c8bf = L.circleMarker(
+                [26.722948, 80.902664],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            circle_marker_569cd73a82b9e53b48bee0d0b7b5c8bf.bindTooltip(
+                `<div>
+                     Lucknow
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_18955a20c58762d88965ec2ec355ec20 = L.marker(
+                [26.722948, 80.902664],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var div_icon_5d247aaa9b11a10dfa43d0b9bd77ebc4 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eLucknow\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_18955a20c58762d88965ec2ec355ec20.setIcon(div_icon_5d247aaa9b11a10dfa43d0b9bd77ebc4);
+            
+    
+            var poly_line_3ea7cf837e74307aedce56aa10e4aef0 = L.polyline(
+                [[19.30625904, 73.10881733], [26.722948, 80.902664]],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9b59b6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            poly_line_3ea7cf837e74307aedce56aa10e4aef0.bindTooltip(
+                `<div>
+                     M33 to Lucknow
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8e93c0aefa4eb45fd439b93acc2f6488 = L.circleMarker(
+                [26.88274, 75.740257],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            circle_marker_8e93c0aefa4eb45fd439b93acc2f6488.bindTooltip(
+                `<div>
+                     Jaipur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_accc6ef51c5fad96eac224a34f176779 = L.marker(
+                [26.88274, 75.740257],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var div_icon_87ce16dd43f2fe607d332d8326570719 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eJaipur\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_accc6ef51c5fad96eac224a34f176779.setIcon(div_icon_87ce16dd43f2fe607d332d8326570719);
+            
+    
+            var poly_line_4634288da14220c22d14f02e1314056a = L.polyline(
+                [[19.30625904, 73.10881733], [26.88274, 75.740257]],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9b59b6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            poly_line_4634288da14220c22d14f02e1314056a.bindTooltip(
+                `<div>
+                     M33 to Jaipur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eb2887bc328153173246406ac6e77a40 = L.circleMarker(
+                [13.1066, 77.6187],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            circle_marker_eb2887bc328153173246406ac6e77a40.bindTooltip(
+                `<div>
+                     Bangalore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_1e4704824af55903ee7365cc1ac7482e = L.marker(
+                [13.1066, 77.6187],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var div_icon_3c5d46efcab6f1f930c1140a2c1a9371 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eBangalore\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_1e4704824af55903ee7365cc1ac7482e.setIcon(div_icon_3c5d46efcab6f1f930c1140a2c1a9371);
+            
+    
+            var poly_line_bd36f0192e1392a5678a76361230a4b3 = L.polyline(
+                [[19.30625904, 73.10881733], [13.1066, 77.6187]],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9b59b6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            poly_line_bd36f0192e1392a5678a76361230a4b3.bindTooltip(
+                `<div>
+                     M33 to Bangalore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9fa6b8909f5ed8c45c94eacd005af549 = L.circleMarker(
+                [13.0633359, 80.139097],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            circle_marker_9fa6b8909f5ed8c45c94eacd005af549.bindTooltip(
+                `<div>
+                     Chennai
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_7dc487ddb7dd715bf1856187e612ae8b = L.marker(
+                [13.0633359, 80.139097],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var div_icon_3d23a112d95a4fdb93629074ed0d7333 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eChennai\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_7dc487ddb7dd715bf1856187e612ae8b.setIcon(div_icon_3d23a112d95a4fdb93629074ed0d7333);
+            
+    
+            var poly_line_ae2b04196745f14c4c845f7000720ac2 = L.polyline(
+                [[19.30625904, 73.10881733], [13.0633359, 80.139097]],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9b59b6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            poly_line_ae2b04196745f14c4c845f7000720ac2.bindTooltip(
+                `<div>
+                     M33 to Chennai
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4f243b17fc406776c55f0aaca4dd41af = L.circleMarker(
+                [11.074398, 77.112634],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            circle_marker_4f243b17fc406776c55f0aaca4dd41af.bindTooltip(
+                `<div>
+                     Coimbatore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_2845bb2501c5d1219c2e2ce7de1c9440 = L.marker(
+                [11.074398, 77.112634],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var div_icon_11e1c3a993ec60dda5b179dfd3805cc4 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eCoimbatore\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_2845bb2501c5d1219c2e2ce7de1c9440.setIcon(div_icon_11e1c3a993ec60dda5b179dfd3805cc4);
+            
+    
+            var poly_line_8626afd9a5763dfc229e784eb40e9ed6 = L.polyline(
+                [[19.30625904, 73.10881733], [11.074398, 77.112634]],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9b59b6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            poly_line_8626afd9a5763dfc229e784eb40e9ed6.bindTooltip(
+                `<div>
+                     M33 to Coimbatore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cc92ada75a0bf988c9fafbb1df8ec40b = L.circleMarker(
+                [10.06337, 76.28998],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            circle_marker_cc92ada75a0bf988c9fafbb1df8ec40b.bindTooltip(
+                `<div>
+                     Cochin
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_bcf2efba032169c23fbf16bbbf5e3237 = L.marker(
+                [10.06337, 76.28998],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var div_icon_aac74e2ef1d0902e7e6e238cbd93b126 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eCochin\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_bcf2efba032169c23fbf16bbbf5e3237.setIcon(div_icon_aac74e2ef1d0902e7e6e238cbd93b126);
+            
+    
+            var poly_line_c0f0b8f6ea57b1df698ddaacaafb772f = L.polyline(
+                [[19.30625904, 73.10881733], [10.06337, 76.28998]],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9b59b6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            poly_line_c0f0b8f6ea57b1df698ddaacaafb772f.bindTooltip(
+                `<div>
+                     M33 to Cochin
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a3c9d040134bb1c2b6410afdbb92c80d = L.circleMarker(
+                [17.25955818, 78.37652436],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            circle_marker_a3c9d040134bb1c2b6410afdbb92c80d.bindTooltip(
+                `<div>
+                     Hyderabad
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_f05be81d0d58769b9538309ae35f8f0a = L.marker(
+                [17.25955818, 78.37652436],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var div_icon_085c932de8c2134960c8b64bf95a91c3 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eHyderabad\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_f05be81d0d58769b9538309ae35f8f0a.setIcon(div_icon_085c932de8c2134960c8b64bf95a91c3);
+            
+    
+            var poly_line_db106f5f8b8c9bc468cc30ed692e8fb1 = L.polyline(
+                [[19.30625904, 73.10881733], [17.25955818, 78.37652436]],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9b59b6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            poly_line_db106f5f8b8c9bc468cc30ed692e8fb1.bindTooltip(
+                `<div>
+                     M33 to Hyderabad
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_940f2076cc64f0549036453bbc49fdd7 = L.circleMarker(
+                [16.5479875, 80.6892874],
+                {"bubblingMouseEvents": true, "color": "#7f8c8d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            circle_marker_940f2076cc64f0549036453bbc49fdd7.bindTooltip(
+                `<div>
+                     Vijayawada
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_4f8d73d8381485a27807f2ce64e13955 = L.marker(
+                [16.5479875, 80.6892874],
+                {
+}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            var div_icon_5c8c206502cc374da6d5b9d233db047d = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 10pt; font-weight: bold; color: #2c3e50;\"\u003eVijayawada\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_4f8d73d8381485a27807f2ce64e13955.setIcon(div_icon_5c8c206502cc374da6d5b9d233db047d);
+            
+    
+            var poly_line_39fd2254f8b9e3eca42ce681139dbcb3 = L.polyline(
+                [[19.30625904, 73.10881733], [16.5479875, 80.6892874]],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9b59b6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6bbdda1338087694fc0fe7c13c4bc0ba);
+        
+    
+            poly_line_39fd2254f8b9e3eca42ce681139dbcb3.bindTooltip(
+                `<div>
+                     M33 to Vijayawada
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+
+            L.control.groupedLayers(
+                null,
+                {
+                    "HUBS" : {
+                        "Mumbai Sakinaka Apex" : feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1,
+                        "Mumbai Bhiwandi Apex" : feature_group_6bbdda1338087694fc0fe7c13c4bc0ba,
+                    },
+                },
+                {
+  "collapsed": false,
+},
+            ).addTo(map_a91e301f58101f1b233852c9ab1fb398);
+            feature_group_6bbdda1338087694fc0fe7c13c4bc0ba.remove();
+            feature_group_92ae5e8f3bbd6c6a70e7044b39148ca1.remove();
+
+        
+</script>
+</html>
